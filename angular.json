@@ -100,7 +100,8 @@
               "buildTarget": "jt-dev-frontend-angular:build:production"
             },
             "development": {
-              "buildTarget": "jt-dev-frontend-angular:build:development"
+              "buildTarget": "jt-dev-frontend-angular:build:development",
+              "proxyConfig": "proxy.conf.cjs"
             }
           },
           "defaultConfiguration": "development"

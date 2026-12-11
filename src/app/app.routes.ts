@@ -1,8 +1,7 @@
 import { Routes } from '@angular/router';
-import { ProductForm } from '@products/presentation/pages/product-form/product-form.component';
-import { ProductList } from '@products/presentation/pages/product-list/product-list.component';
+import { PRODUCTS_ROUTES } from './features/products/products.routes';
 
 export const routes: Routes = [
-  { path: '', component: ProductList, title: 'Productos financieros | BANCO' },
-  { path: 'products/register', component: ProductForm, title: 'Formulario de Registro | BANCO' },
+  { path: '', pathMatch: 'full', redirectTo: 'productsList' },
+  ...PRODUCTS_ROUTES,
 ];

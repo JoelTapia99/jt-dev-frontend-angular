@@ -1,0 +1,6 @@
+.card {
+  padding: var(--card-padding, clamp(var(--spacing-4), 3vw, var(--spacing-8)));
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}

@@ -1,0 +1,48 @@
+:root {
+  --color-background: #f3f5f7;
+  --color-surface: #ffffff;
+  --color-primary: #ffda31;
+  --color-primary-light: #f5df66;
+  --color-secondary: #dde3ea;
+  --color-danger: #cf2424;
+  --color-text-primary: #26354a;
+  --color-text-secondary: #566273;
+  --color-text-inverse: #ffffff;
+  --color-border: #d4dde7;
+  --color-link: #255fcb;
+  --color-disabled: #f7f7f7;
+  --color-avatar: #cbd5e1;
+
+  --font-family-base: Arial, Helvetica, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 50%;
+  --shadow-card: 0 4px 16px rgb(0 0 0 / 10%);
+
+  --container-max-width: 1280px;
+  --form-max-width: 650px;
+  --control-height: 44px;
+  --button-height: 44px;
+  --transition-fast: 150ms ease-in-out;
+}

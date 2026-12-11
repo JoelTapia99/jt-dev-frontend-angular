@@ -1,0 +1,36 @@
+.flex {
+  display: flex;
+}
+.items-center {
+  align-items: center;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.gap-2 {
+  gap: var(--spacing-2);
+}
+.gap-4 {
+  gap: var(--spacing-4);
+}
+.w-full {
+  width: 100%;
+}
+.text-center {
+  text-align: center;
+}
+.text-muted {
+  color: var(--color-text-secondary);
+}
+.text-sm {
+  font-size: var(--font-size-sm);
+}
+.font-bold {
+  font-weight: var(--font-weight-bold);
+}

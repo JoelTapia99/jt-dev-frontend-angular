@@ -1,0 +1,6 @@
+.container {
+  --page-gutter: clamp(var(--spacing-4), 4vw, var(--spacing-8));
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--container-max-width));
+  margin-inline: auto;
+  padding-block-end: var(--spacing-8);
+}

@@ -1,0 +1,23 @@
+.form-page {
+  padding-block-start: clamp(var(--spacing-6), 5vw, var(--spacing-16));
+}
+
+.registration-card {
+  max-width: var(--form-max-width);
+  margin-inline: auto;
+  padding-block-start: clamp(var(--spacing-6), 4vw, var(--spacing-12));
+}
+
+.registration-card h1 {
+  margin-block-end: var(--spacing-8);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.form-actions {
+  margin-block-start: clamp(var(--spacing-6), 4vw, var(--spacing-12));
+}
+
+.form-actions .btn {
+  padding-inline: var(--spacing-8);
+}

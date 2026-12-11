@@ -1,0 +1,14 @@
+body {
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font: var(--font-size-base) / 1.45 var(--font-family-base);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.link {
+  color: var(--color-link);
+}

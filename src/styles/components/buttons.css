@@ -1,0 +1,40 @@
+.btn {
+  --button-background: var(--color-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--button-height);
+  padding: var(--spacing-2) var(--spacing-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--button-background);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.btn-primary {
+  --button-background: var(--color-primary);
+}
+.btn-secondary {
+  --button-background: var(--color-secondary);
+}
+
+.btn-danger {
+  --button-background: var(--color-danger);
+  color: var(--color-text-inverse);
+}
+
+.btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--button-background), var(--color-text-primary) 8%);
+}
+
+.btn:active:not(:disabled) {
+  background: color-mix(in srgb, var(--button-background), var(--color-text-primary) 16%);
+}
+
+.btn:disabled {
+  background: var(--color-disabled);
+  color: var(--color-text-secondary);
+  cursor: not-allowed;
+}

@@ -43,11 +43,11 @@ export default defineConfig(
       ],
       '@angular-eslint/component-selector': [
         'error',
-        { type: 'element', prefix: 'cfw', style: 'kebab-case' },
+        { type: 'element', prefix: 'tcs', style: 'kebab-case' },
       ],
       '@angular-eslint/directive-selector': [
         'error',
-        { type: 'attribute', prefix: 'cfw', style: 'camelCase' },
+        { type: 'attribute', prefix: 'tcs', style: 'camelCase' },
       ],
       '@angular-eslint/component-class-suffix': ['error', { suffixes: [''] }],
       '@angular-eslint/no-host-metadata-property': 'off',
@@ -109,7 +109,7 @@ export default defineConfig(
     rules: {
       '@angular-eslint/component-selector': [
         'error',
-        { type: 'attribute', prefix: 'cfw', style: 'kebab-case' },
+        { type: 'attribute', prefix: 'tcs', style: 'kebab-case' },
       ],
     },
   }

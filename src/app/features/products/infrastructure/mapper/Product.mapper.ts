@@ -1,4 +1,4 @@
-import { Product } from '../../domain/model/Product.model';
+import { Product } from '@products/domain/model/Product.model';
 import { ProductDto } from '../dto/Product.dto';
 
 export class ProductMapper {

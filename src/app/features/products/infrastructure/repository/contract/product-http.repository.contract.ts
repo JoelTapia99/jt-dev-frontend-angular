@@ -1,6 +1,6 @@
 ﻿import type { Observable } from 'rxjs';
-import type { ISuccessfulApiResponse } from '../../../../../shared/domain/models/ApiResponse.model';
-import type { Product } from '../../../domain/model/Product.model';
+import type { ISuccessfulApiResponse } from '@shared/domain/models/ApiResponse.model';
+import type { Product } from '@products/domain/model/Product.model';
 
 /** Define las operaciones del repositorio HTTP sobre el modelo de dominio de productos. */
 export abstract class IProductHttpRepository {

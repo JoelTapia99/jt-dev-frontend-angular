@@ -12,7 +12,14 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "paths": {
+      "@products/domain/*": ["./src/app/features/products/domain/*"],
+      "@products/application/*": ["./src/app/features/products/application/*"],
+      "@products/infrastructure/*": ["./src/app/features/products/infrastructure/*"],
+      "@products/presentation/*": ["./src/app/features/products/presentation/*"],
+      "@shared/*": ["./src/app/shared/*"]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

@@ -1,47 +1,84 @@
-<div class="container form-page">
-  <section class="card registration-card" aria-labelledby="registration-title">
-    <h1 id="registration-title" class="text-center">Formulario de Registro</h1>
-    <form aria-labelledby="registration-title">
-      <div class="form-grid">
-        <div class="form-group">
-          <label class="form-label" for="product-id">ID</label>
-          <input class="form-control w-full" id="product-id" type="text" value="111" disabled />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="product-name">Nombre</label>
-          <input
-            class="form-control w-full"
-            id="product-name"
-            type="text"
-            value="Tarjeta Crédito" />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="product-description">Descripción</label>
-          <input
-            class="form-control w-full"
-            id="product-description"
-            type="text"
-            value="Hola como esta?" />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="product-logo">Logo</label>
-          <input class="form-control w-full" id="product-logo" type="text" value="asdasdas" />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="release-date">Fecha Liberación</label>
-          <input class="form-control w-full" id="release-date" type="text" value="2025-11-26" />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="review-date">Fecha Revisión</label>
-          <input class="form-control w-full" id="review-date" type="text" value="2025-11-26" />
-        </div>
-      </div>
+<section class="container product-list" aria-label="Listado de productos">
+  <div class="toolbar flex items-center justify-between flex-wrap gap-4">
+    <input
+      class="form-control search-field"
+      type="search"
+      placeholder="Buscar..."
+      aria-label="Buscar productos"/>
+    <a class="btn btn-primary font-bold" routerLink="/products/register">Agregar</a>
+  </div>
 
-      <div class="form-actions flex items-center justify-center flex-wrap gap-4">
-        <a class="link text-sm" routerLink="/productsList">Regresar</a>
-        <button class="btn btn-secondary" type="button">Reiniciar</button>
-        <button class="btn btn-primary" type="button">Enviar</button>
-      </div>
-    </form>
-  </section>
-</div>
+  <div class="card list-card">
+    <div class="table-scroll" role="region" aria-label="Tabla de productos" tabindex="0">
+      <table class="table product-table" aria-label="Productos financieros">
+        <thead>
+        <tr>
+          <th scope="col">Logo</th>
+          <th scope="col">Nombre del producto</th>
+          <th scope="col">
+            Descripción
+            <svg class="info-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none">
+              <circle cx="8" cy="8" r="8" fill="currentColor"/>
+              <path d="M8 7v5M8 4v1" stroke-width="1.5"/>
+            </svg>
+          </th>
+          <th scope="col">
+            Fecha de liberación
+            <svg class="info-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none">
+              <circle cx="8" cy="8" r="8" fill="currentColor"/>
+              <path d="M8 7v5M8 4v1" stroke-width="1.5"/>
+            </svg>
+          </th>
+          <th scope="col">
+            Fecha de reestructuración
+            <svg class="info-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none">
+              <circle cx="8" cy="8" r="8" fill="currentColor"/>
+              <path d="M8 7v5M8 4v1" stroke-width="1.5"/>
+            </svg>
+          </th>
+          <th scope="col">Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+
+          @for (product of paginator.items(); track product.id) {
+            <tr>
+              <td>
+                <span class="product-avatar flex items-center justify-center font-bold">JG</span>
+              </td>
+              <td>{{ product.name }}</td>
+              <td>{{ product.description }}</td>
+              <td>{{ product.dateRelease }}</td>
+              <td>{{ product.dateRevision }}</td>
+              <td>
+                <div class="flex gap-4">
+                  <button type="button" class="btn btn-primary font-bold">Editar</button>
+                  <button type="button" class="btn btn-danger font-bold">Eliminar</button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="no-data" role="status">
+                @if (loading()) {
+                  Cargando productos…
+                } @else if (loadFailed()) {
+                  No se pudieron cargar los productos.
+                } @else {
+                  No hay productos disponibles.
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="table-footer text-sm text-muted">
+      @if (!loading() && !loadFailed()) {
+        <p aria-live="polite"> {{ paginator.statusMessage() }} </p>
+        <tcs-pagination [paginator]="paginator"/>
+      }
+    </footer>
+  </div>
+</section>

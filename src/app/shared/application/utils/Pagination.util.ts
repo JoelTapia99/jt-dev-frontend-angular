@@ -22,9 +22,10 @@ export class Paginator<T> {
     return this._data().slice(start, start + this.pageSize());
   });
 
-  public readonly statusMessage = computed(() => {
-    return `${this.items().length} ${this.items().length === 1 ? 'resultado' : 'resultados'} de ${this.totalResults()}.`;
-  });
+  public readonly statusMessage = computed(
+    () =>
+      `${this.items().length} ${this.items().length === 1 ? 'resultado' : 'resultados'} de ${this.totalResults()}.`
+  );
 
   public readonly totalItems = computed(() => this.items().length);
 

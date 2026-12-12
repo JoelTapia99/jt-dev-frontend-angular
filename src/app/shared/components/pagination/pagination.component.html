@@ -1,0 +1,60 @@
+<nav
+  class="pagination flex items-center flex-wrap gap-2 text-sm"
+  aria-label="Paginación"
+>
+  @if (paginator().totalPages() > 0) {
+    <div class="page-controls flex items-center">
+      <button
+        type="button"
+        class="page-button page-arrow"
+        aria-label="Página anterior"
+        [disabled]="!paginator().hasPreviousPage()"
+        (click)="paginator().previousPage()"
+      >
+        <span aria-hidden="true">«</span>
+      </button>
+
+      <div class="page-numbers flex items-center justify-center flex-wrap">
+        @for (pageNumber of pageNumbers(); track pageNumber) {
+          @if (typeof pageNumber === 'number') {
+            <button
+              type="button"
+              class="page-button"
+              [attr.aria-current]="
+                pageNumber === paginator().currentPage() ? 'page' : null
+              "
+              [attr.aria-label]="'Página ' + pageNumber"
+              (click)="paginator().setPage(pageNumber)"
+            >
+              {{ pageNumber }}
+            </button>
+          } @else {
+            <span aria-hidden="true">…</span>
+          }
+        }
+      </div>
+
+      <button
+        type="button"
+        class="page-button page-arrow"
+        aria-label="Página siguiente"
+        [disabled]="!paginator().hasNextPage()"
+        (click)="paginator().nextPage()"
+      >
+        <span aria-hidden="true">»</span>
+      </button>
+    </div>
+  }
+
+  <select
+    #pageSize
+    class="form-control page-size"
+    aria-label="Registros por página"
+    [value]="paginator().pageSize()"
+    (change)="paginator().setPageSize(+pageSize.value)"
+  >
+    @for (size of pageSizes; track size) {
+      <option [value]="size">{{ size }}</option>
+    }
+  </select>
+</nav>

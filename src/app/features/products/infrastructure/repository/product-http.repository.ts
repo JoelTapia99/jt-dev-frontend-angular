@@ -1,11 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map, type Observable } from 'rxjs';
-import type { ISuccessfulApiResponse } from '@shared/domain/models/ApiResponse.model';
-import type { Product } from '@products/domain/model/Product.model';
-import type { ProductDto } from '@products/infrastructure/dto/Product.dto';
+import { ISuccessfulApiResponse } from '@shared/domain/models/ApiResponse.model';
+import { Product } from '@products/domain/model/Product.model';
+import { ProductDto } from '@products/infrastructure/dto/Product.dto';
 import { ProductMapper } from '@products/infrastructure/mapper/Product.mapper';
-import type { IProductHttpRepository } from '../contract/product-http.repository.contract';
+import { IProductHttpRepository } from '@products/application/repository/IProductHttp.repository';
 
 @Injectable()
 export class ProductHttpRepository implements IProductHttpRepository {

@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { ProductList } from '@products/presentation/pages/product-list/product-list.component';
-import { ProductForm } from '@products/presentation/pages/product-form/product-form.component';
+import { ProductPageComponent } from '@products/presentation/pages/product-page/product-form.component';
 import { PRODUCTS_PROVIDERS } from './products.providers';
 
 export const PRODUCTS_ROUTES: Routes = [
@@ -11,7 +11,7 @@ export const PRODUCTS_ROUTES: Routes = [
       { path: 'productsList', component: ProductList, title: 'Productos financieros | BANCO' },
       {
         path: 'products/register',
-        component: ProductForm,
+        component: ProductPageComponent,
         title: 'Formulario de Registro | BANCO',
       },
     ],

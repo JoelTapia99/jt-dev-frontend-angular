@@ -4,12 +4,12 @@ import { Pagination } from '@shared/presentation/components/pagination/paginatio
 import { ProductStore } from '@products/application/store/product.store';
 
 @Component({
-  selector: 'tcs-product-list',
+  selector: 'tcs-product-details',
   imports: [RouterLink, Pagination],
-  templateUrl: './product-list.component.html',
-  styleUrls: ['./product-list.component.css'],
+  templateUrl: './product-details.component.html',
+  styleUrls: ['./product-details.component.css'],
 })
-export class ProductList implements OnInit {
+export class ProductDetailsComponent implements OnInit {
   private readonly productStore = inject(ProductStore);
 
   public readonly loading = computed(() => this.productStore.loading());

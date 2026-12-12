@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { PAGE_SIZES } from '@products/presentation/stores/page-sizes.constant';
+import { PAGE_SIZES } from '@shared/domain/constants/page-sizes.constant';
 import { Paginator } from '@shared/application/utils/Pagination.util';
 
 type PageNumber = number | 'start-gap' | 'end-gap';

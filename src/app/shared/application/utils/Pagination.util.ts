@@ -2,7 +2,7 @@ import { computed, signal } from '@angular/core';
 import {
   DEFAULT_INITIAL_PAGE,
   DEFAULT_INITIAL_PAGE_SIZE,
-} from '@products/presentation/stores/page-sizes.constant';
+} from '@shared/domain/constants/page-sizes.constant';
 
 export class Paginator<T> {
   private readonly _data = signal<T[]>([]);

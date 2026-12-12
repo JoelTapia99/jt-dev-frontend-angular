@@ -1,6 +1,6 @@
 import { Component, computed, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Pagination } from '@shared/components/pagination/pagination.component';
+import { Pagination } from '@shared/presentation/components/pagination/pagination.component';
 import { ProductStore } from '@products/application/store/product.store';
 
 @Component({

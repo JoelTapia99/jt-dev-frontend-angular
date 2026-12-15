@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map, type Observable } from 'rxjs';
 import { ISuccessfulApiResponse } from '@shared/domain/models/ApiResponse.model';
-import { Product } from '@products/domain/model/Product.model';
+import { IProduct } from '@products/domain/model/Product.model';
 import { ProductDto } from '@products/infrastructure/dto/Product.dto';
 import { ProductMapper } from '@products/infrastructure/mapper/Product.mapper';
 import { IProductHttpRepository } from '@products/application/repository/IProductHttp.repository';
@@ -12,19 +12,19 @@ export class ProductHttpRepository implements IProductHttpRepository {
   private readonly apiUrl = `api/bp/products`;
   private readonly http = inject(HttpClient);
 
-  public getAll(): Observable<ISuccessfulApiResponse<Product[]>> {
+  public getAll(): Observable<ISuccessfulApiResponse<IProduct[]>> {
     return this.http
       .get<ISuccessfulApiResponse<ProductDto[]>>(this.apiUrl)
       .pipe(map(response => ({ ...response, data: ProductMapper.toModelList(response.data) })));
   }
 
-  public create(product: Product): Observable<ISuccessfulApiResponse<Product>> {
+  public create(product: IProduct): Observable<ISuccessfulApiResponse<IProduct>> {
     return this.http
       .post<ISuccessfulApiResponse<ProductDto>>(this.apiUrl, ProductMapper.toDto(product))
       .pipe(map(response => ({ ...response, data: ProductMapper.toModel(response.data) })));
   }
 
-  public update(product: Product, id: Product['id']): Observable<ISuccessfulApiResponse<Product>> {
+  public update(product: IProduct, id: IProduct['id']): Observable<ISuccessfulApiResponse<IProduct>> {
     return this.http
       .put<ISuccessfulApiResponse<ProductDto>>(`${this.apiUrl}/${id}`, ProductMapper.toDto(product))
       .pipe(map(response => ({ ...response, data: ProductMapper.toModel(response.data) })));

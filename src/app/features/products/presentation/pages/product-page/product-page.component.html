@@ -4,7 +4,7 @@
       class="form-control search-field"
       type="search"
       placeholder="Buscar..."
-      aria-label="Buscar productos"/>
+      aria-label="Buscar productos" />
     <a class="btn btn-primary font-bold" routerLink="/products/register">Agregar</a>
   </div>
 
@@ -12,35 +12,34 @@
     <div class="table-scroll" role="region" aria-label="Tabla de productos" tabindex="0">
       <table class="table product-table" aria-label="Productos financieros">
         <thead>
-        <tr>
-          <th scope="col">Logo</th>
-          <th scope="col">Nombre del producto</th>
-          <th scope="col">
-            Descripción
-            <svg class="info-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none">
-              <circle cx="8" cy="8" r="8" fill="currentColor"/>
-              <path d="M8 7v5M8 4v1" stroke-width="1.5"/>
-            </svg>
-          </th>
-          <th scope="col">
-            Fecha de liberación
-            <svg class="info-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none">
-              <circle cx="8" cy="8" r="8" fill="currentColor"/>
-              <path d="M8 7v5M8 4v1" stroke-width="1.5"/>
-            </svg>
-          </th>
-          <th scope="col">
-            Fecha de reestructuración
-            <svg class="info-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none">
-              <circle cx="8" cy="8" r="8" fill="currentColor"/>
-              <path d="M8 7v5M8 4v1" stroke-width="1.5"/>
-            </svg>
-          </th>
-          <th scope="col">Acciones</th>
-        </tr>
+          <tr>
+            <th scope="col">Logo</th>
+            <th scope="col">Nombre del producto</th>
+            <th scope="col">
+              Descripción
+              <svg class="info-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none">
+                <circle cx="8" cy="8" r="8" fill="currentColor" />
+                <path d="M8 7v5M8 4v1" stroke-width="1.5" />
+              </svg>
+            </th>
+            <th scope="col">
+              Fecha de liberación
+              <svg class="info-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none">
+                <circle cx="8" cy="8" r="8" fill="currentColor" />
+                <path d="M8 7v5M8 4v1" stroke-width="1.5" />
+              </svg>
+            </th>
+            <th scope="col">
+              Fecha de reestructuración
+              <svg class="info-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none">
+                <circle cx="8" cy="8" r="8" fill="currentColor" />
+                <path d="M8 7v5M8 4v1" stroke-width="1.5" />
+              </svg>
+            </th>
+            <th scope="col">Acciones</th>
+          </tr>
         </thead>
         <tbody>
-
           @for (product of paginator.items(); track product.id) {
             <tr>
               <td>
@@ -52,7 +51,11 @@
               <td>{{ product.dateRevision }}</td>
               <td>
                 <div class="flex gap-4">
-                  <button type="button" class="btn btn-primary font-bold">Editar</button>
+                  <a
+                    class="btn btn-primary font-bold"
+                    [routerLink]="['/products/edit', product.id]">
+                    Editar
+                  </a>
                   <button type="button" class="btn btn-danger font-bold">Eliminar</button>
                 </div>
               </td>
@@ -76,8 +79,8 @@
 
     <footer class="table-footer text-sm text-muted">
       @if (!loading() && !loadFailed()) {
-        <p aria-live="polite"> {{ paginator.statusMessage() }} </p>
-        <tcs-pagination [paginator]="paginator"/>
+        <p aria-live="polite">{{ paginator.statusMessage() }}</p>
+        <tcs-pagination [paginator]="paginator" />
       }
     </footer>
   </div>

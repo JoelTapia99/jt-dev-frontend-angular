@@ -45,12 +45,13 @@
 
 .table-footer {
   display: grid;
-  gap: var(--spacing-4);
+  gap: var(--spacing-8);
   padding-block-start: var(--spacing-6);
 }
 
-.no-data {
-  text-align: center;
+.page-size {
+  justify-self: end;
+  height: var(--spacing-8);
 }
 
 @media (max-width: 36rem) {
@@ -62,4 +63,9 @@
     flex: 1 1 10rem;
   }
 
+  .table-footer {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
 }

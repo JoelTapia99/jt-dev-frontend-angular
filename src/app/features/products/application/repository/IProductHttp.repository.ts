@@ -1,6 +1,6 @@
 ﻿import type { Observable } from 'rxjs';
 import type { ISuccessfulApiResponse } from '@shared/domain/models/ApiResponse.model';
-import type { Product } from '@products/domain/model/Product.model';
+import type { IProduct } from '@products/domain/model/Product.model';
 
 /** Define las operaciones del repositorio HTTP sobre el modelo de dominio de productos. */
 export abstract class IProductHttpRepository {
@@ -9,7 +9,7 @@ export abstract class IProductHttpRepository {
    *
    * @returns Observable que emite el listado y el mensaje de la API.
    */
-  public abstract getAll(): Observable<ISuccessfulApiResponse<Product[]>>;
+  public abstract getAll(): Observable<ISuccessfulApiResponse<IProduct[]>>;
 
   /**
    * Crea un producto.
@@ -17,7 +17,7 @@ export abstract class IProductHttpRepository {
    * @param product - Datos del producto que se va a registrar.
    * @returns Observable que emite el producto creado y el mensaje de la API.
    */
-  public abstract create(product: Product): Observable<ISuccessfulApiResponse<Product>>;
+  public abstract create(product: IProduct): Observable<ISuccessfulApiResponse<IProduct>>;
 
   /**
    * Actualiza el producto identificado por el ID indicado.
@@ -27,9 +27,9 @@ export abstract class IProductHttpRepository {
    * @returns Observable que emite el producto actualizado y el mensaje de la API.
    */
   public abstract update(
-    product: Product,
-    id: Product['id']
-  ): Observable<ISuccessfulApiResponse<Product>>;
+    product: IProduct,
+    id: IProduct['id']
+  ): Observable<ISuccessfulApiResponse<IProduct>>;
 
   /**
    * Elimina un producto por su identificador.

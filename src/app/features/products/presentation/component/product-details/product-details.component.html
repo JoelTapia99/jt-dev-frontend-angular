@@ -1,11 +1,20 @@
 <div class="container form-page">
   <section class="card registration-card" aria-labelledby="registration-title">
-    <h1 id="registration-title" class="text-center">Formulario de Registro</h1>
-    <form aria-labelledby="registration-title">
+    <h1 id="registration-title" class="text-center">
+      {{ isUpdateMode() ? 'Formulario de Edición' : 'Formulario de Registro' }}
+    </h1>
+    <form [formGroup]="form" (ngSubmit)="submitForm()" aria-labelledby="registration-title">
       <div class="form-grid">
         <div class="form-group">
           <label class="form-label" for="product-id">ID</label>
-          <input class="form-control w-full" id="product-id" type="text" value="111" disabled />
+          <input
+            class="form-control w-full"
+            id="product-id"
+            type="text"
+            [formControlName]="formKeys.id"
+            tcsFormError
+
+          />
         </div>
         <div class="form-group">
           <label class="form-label" for="product-name">Nombre</label>
@@ -13,7 +22,9 @@
             class="form-control w-full"
             id="product-name"
             type="text"
-            value="Tarjeta Crédito" />
+            [formControlName]="formKeys.name"
+            tcsFormError
+          />
         </div>
         <div class="form-group">
           <label class="form-label" for="product-description">Descripción</label>
@@ -21,26 +32,48 @@
             class="form-control w-full"
             id="product-description"
             type="text"
-            value="Hola como esta?" />
+            [formControlName]="formKeys.description"
+            tcsFormError
+          />
         </div>
         <div class="form-group">
           <label class="form-label" for="product-logo">Logo</label>
-          <input class="form-control w-full" id="product-logo" type="text" value="asdasdas" />
+          <input
+            class="form-control w-full"
+            id="product-logo"
+            type="text"
+            [formControlName]="formKeys.logo"
+            tcsFormError
+          />
         </div>
         <div class="form-group">
           <label class="form-label" for="release-date">Fecha Liberación</label>
-          <input class="form-control w-full" id="release-date" type="text" value="2025-11-26" />
+          <input
+            class="form-control w-full"
+            id="release-date"
+            type="date"
+            [formControlName]="formKeys.dateRelease"
+            tcsFormError
+          />
         </div>
         <div class="form-group">
           <label class="form-label" for="review-date">Fecha Revisión</label>
-          <input class="form-control w-full" id="review-date" type="text" value="2025-11-26" />
+          <input
+            class="form-control w-full"
+            id="review-date"
+            type="date"
+            [formControlName]="formKeys.dateRevision"
+            tcsFormError
+          />
         </div>
       </div>
 
       <div class="form-actions flex items-center justify-center flex-wrap gap-4">
         <a class="link text-sm" routerLink="/productsList">Regresar</a>
-        <button class="btn btn-secondary" type="button">Reiniciar</button>
-        <button class="btn btn-primary" type="button">Enviar</button>
+        <button class="btn btn-secondary" type="button" (click)="resetForm()">Reiniciar</button>
+        <button class="btn btn-primary" type="submit" [disabled]="loading()">
+          {{ loading() ? 'Guardando...' : 'Enviar' }}
+        </button>
       </div>
     </form>
   </section>

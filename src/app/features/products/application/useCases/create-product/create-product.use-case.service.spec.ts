@@ -3,7 +3,7 @@ import { firstValueFrom, of, throwError } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { IProductHttpRepository } from '@products/application/repository/IProductHttp.repository';
-import { IProduct } from '@products/domain/model/Product.model';
+import { IProduct } from '@products/domain/model/product/Product.model';
 import { ISuccessfulApiResponse } from '@shared/domain/models/ApiResponse.model';
 import { EntityAlreadyExistsException } from '@shared/application/exceptions/entity-already-exists.exception';
 import { CreateProductUseCaseService } from './create-product.use-case.service';

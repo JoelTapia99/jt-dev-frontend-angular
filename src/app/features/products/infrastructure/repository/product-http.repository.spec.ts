@@ -10,7 +10,7 @@ import {
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { firstValueFrom } from 'rxjs';
-import { IProduct } from '@products/domain/model/Product.model';
+import { IProduct } from '@products/domain/model/product/Product.model';
 import { ProductDto } from '@products/infrastructure/dto/Product.dto';
 import { environment } from '../../../../../environments/environment';
 import { ProductHttpRepository } from './product-http.repository';

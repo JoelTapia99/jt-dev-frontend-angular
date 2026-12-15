@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map, type Observable } from 'rxjs';
 import { ISuccessfulApiResponse } from '@shared/domain/models/ApiResponse.model';
-import { IProduct } from '@products/domain/model/Product.model';
+import { IProduct } from '@products/domain/model/product/Product.model';
 import { ProductDto } from '@products/infrastructure/dto/Product.dto';
 import { ProductMapper } from '@products/infrastructure/mapper/Product.mapper';
 import { IProductHttpRepository } from '@products/application/repository/IProductHttp.repository';

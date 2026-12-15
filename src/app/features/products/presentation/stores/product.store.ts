@@ -1,5 +1,5 @@
 import { DestroyRef, inject, Injectable, signal } from '@angular/core';
-import { IProduct } from '@products/domain/model/Product.model';
+import { IProduct } from '@products/domain/model/product/Product.model';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize, Observable } from 'rxjs';
 import { Paginator } from '@shared/application/utils/Pagination.util';

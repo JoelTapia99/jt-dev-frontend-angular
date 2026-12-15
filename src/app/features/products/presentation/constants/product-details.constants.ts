@@ -1,4 +1,4 @@
-import { IProduct } from '@products/domain/model/Product.model';
+import { IProduct } from '@products/domain/model/product/Product.model';
 import { PRODUCT_FORM_KEYS } from '@products/presentation/enums/product-form-keys.enum';
 import { ErrorMessages } from '@shared/presentation/types/form-error-directive.types';
 

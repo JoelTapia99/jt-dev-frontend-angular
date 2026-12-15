@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { firstValueFrom, of, throwError } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { IProductHttpRepository } from '@products/application/repository/IProductHttp.repository';
-import { IProduct } from '@products/domain/model/Product.model';
+import { IProduct } from '@products/domain/model/product/Product.model';
 import { ISuccessfulApiResponse } from '@shared/domain/models/ApiResponse.model';
 import { ProductNotFoundException } from '@shared/application/exceptions/entity-not-found.exception';
 import { UpdateProductUseCaseService } from './update-product.use-case.service';

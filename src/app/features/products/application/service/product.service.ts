@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { IProduct } from '@products/domain/model/Product.model';
+import { IProduct } from '@products/domain/model/product/Product.model';
 import { IProductHttpRepository } from '@products/application/repository/IProductHttp.repository';
 import { DeleteProductUseCaseService } from '@products/application/useCases/delete-product/delete-product.use-case.service';
 import { Observable } from 'rxjs';

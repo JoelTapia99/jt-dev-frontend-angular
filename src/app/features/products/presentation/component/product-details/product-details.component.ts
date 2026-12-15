@@ -18,7 +18,7 @@ import { PRODUCT_FORM_KEYS } from '@products/presentation/enums/product-form-key
 import { ProductStore } from '@products/presentation/stores/product/product.store';
 import { IProduct, Product, PRODUCT_VALIDATION_RULES } from '@products/domain/model/product/Product.model';
 import { isNotNullish } from '@shared/application/utils/validation.util';
-import { trimObjectValues } from '@shared/application/utils/object.util';
+import { trimObjectValues } from '@shared/application/utils/object/object.util';
 import { FormErrorDirective } from '@shared/presentation/directives/form-error/form-error.directive';
 import {
   parseDateInputValue,

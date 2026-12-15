@@ -71,7 +71,6 @@ export class ProductPageComponent implements OnInit {
           this.applicationErrorService.clear();
           this.productStore.getAllProducts();
         },
-        error: (error: unknown) => this.applicationErrorService.set(error),
       });
   }
 }

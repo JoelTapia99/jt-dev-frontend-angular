@@ -57,10 +57,7 @@ export class ProductStore {
           this.hasError.set(false);
           this.applicationErrorService.clear();
         },
-        error: (error: unknown) => {
-          this.hasError.set(true);
-          this.applicationErrorService.set(error);
-        },
+        error: () => this.hasError.set(true),
       });
   }
 

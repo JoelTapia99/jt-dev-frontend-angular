@@ -150,17 +150,11 @@ export class ProductDetailsComponent implements OnInit {
         this.navigateToProductsList();
       },
       error: (error: unknown) => {
-        if (!(error instanceof ApplicationException)) {
-          this.applicationErrorService.set(error);
-
-          return;
-        }
+        if (!(error instanceof ApplicationException)) return;
 
         if (this.setIdBusinessError(error)) {
           return;
         }
-
-        this.applicationErrorService.set(error);
       },
     });
   }

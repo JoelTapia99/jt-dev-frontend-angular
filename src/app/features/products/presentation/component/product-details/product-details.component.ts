@@ -63,15 +63,10 @@ export class ProductDetailsComponent implements OnInit {
   public readonly isUpdateMode = computed<boolean>(() => isNotNullish(this.productId));
 
   public ngOnInit(): void {
-    this.form.controls[PRODUCT_FORM_KEYS.dateRelease].valueChanges
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => {
-        this.form.controls[PRODUCT_FORM_KEYS.dateRevision].updateValueAndValidity({
-          onlySelf: true,
-        });
-      });
+    this.watchDateReleaseChanges();
 
     if (this.isUpdateMode()) {
+      this.verifyIfIdExists(this.productId);
       this.updateFormWithProductSelected();
     }
   }
@@ -138,13 +133,13 @@ export class ProductDetailsComponent implements OnInit {
 
     if (this.productId) {
       this.productStore.updateProduct(product, this.productId);
-      void this.router.navigate(['/productsList']);
+      this.navigateToProductsList();
 
       return;
     }
 
     this.productStore.createProduct(product);
-    void this.router.navigate(['/productsList']);
+    this.navigateToProductsList();
   }
 
   public resetForm(): void {
@@ -202,5 +197,33 @@ export class ProductDetailsComponent implements OnInit {
       dateRelease,
       dateRevision
     );
+  }
+
+  private watchDateReleaseChanges(): void {
+    this.form.controls[PRODUCT_FORM_KEYS.dateRelease].valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.form.controls[PRODUCT_FORM_KEYS.dateRevision].updateValueAndValidity({
+          onlySelf: true,
+        });
+      });
+  }
+
+  private verifyIfIdExists(id: string | null): void {
+    if (!id) {
+      this.navigateToProductsList();
+
+      return;
+    }
+
+    const product = this.productStore.getById(id);
+
+    if (!product) {
+      this.navigateToProductsList();
+    }
+  }
+
+  private navigateToProductsList(): void {
+    void this.router.navigate(['/productsList']);
   }
 }

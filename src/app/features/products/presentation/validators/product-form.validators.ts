@@ -82,7 +82,7 @@ export function revisionDateOneYearAfterReleaseValidator(
 
 export function parseDateInputValue(value: unknown): Date | null {
   if (value instanceof Date) {
-    return isValidDate(value) ? value : null;
+    return isValidDate(value) ? new Date(value.getFullYear(), value.getMonth(), value.getDate()) : null;
   }
 
   if (typeof value !== 'string' || !value) return null;

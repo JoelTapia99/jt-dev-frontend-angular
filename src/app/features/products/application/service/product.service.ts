@@ -4,7 +4,7 @@ import { IProductHttpRepository } from '@products/application/repository/IProduc
 import { DeleteProductUseCaseService } from '@products/application/useCases/delete-product.use-case.service';
 import { Observable } from 'rxjs';
 import { UpdateProductUseCaseService } from '@products/application/useCases/update-product.use-case.service';
-import { CreateProductUseCaseService } from '@products/application/useCases/create-product.use-case.service';
+import { CreateProductUseCaseService } from '@products/application/useCases/create-product/create-product.use-case.service';
 import { ISuccessfulApiResponse } from '@shared/domain/models/ApiResponse.model';
 
 @Injectable()

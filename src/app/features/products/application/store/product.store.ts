@@ -1,7 +1,7 @@
 import { DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { IProduct } from '@products/domain/model/Product.model';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { finalize } from 'rxjs';
+import { finalize, Observable } from 'rxjs';
 import { Paginator } from '@shared/application/utils/Pagination.util';
 import { ProductService } from '@products/application/service/product.service';
 
@@ -57,6 +57,10 @@ export class ProductStore {
 
   public getById(id: IProduct['id']): IProduct | undefined {
     return this.allProducts().find(product => product.id === id);
+  }
+
+  public deleteProduct(id: IProduct['id']): Observable<{ message: string }> {
+    return this.productService.deleteProduct(id);
   }
 
   public createProduct(product: IProduct): void {

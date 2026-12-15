@@ -133,15 +133,15 @@ export class ProductDetailsComponent implements OnInit {
 
     if (!product) return;
 
-    if (this.productId) {
-      this.productStore.updateProduct(product);
-      this.navigateToProductsList();
+    const saveAction =
+      this.isUpdateMode() && this.productId
+        ? this.productStore.updateProduct(product)
+        : this.productStore.createProduct(product);
 
-      return;
-    }
-
-    this.productStore.createProduct(product);
-    this.navigateToProductsList();
+    saveAction.subscribe({
+      next: () => this.navigateToProductsList(),
+      error: () => console.error('Error saving product'),
+    });
   }
 
   public resetForm(): void {

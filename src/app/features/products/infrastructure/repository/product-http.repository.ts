@@ -24,9 +24,12 @@ export class ProductHttpRepository implements IProductHttpRepository {
       .pipe(map(response => ({ ...response, data: ProductMapper.toModel(response.data) })));
   }
 
-  public update(product: IProduct, id: IProduct['id']): Observable<ISuccessfulApiResponse<IProduct>> {
+  public update(product: IProduct): Observable<ISuccessfulApiResponse<IProduct>> {
     return this.http
-      .put<ISuccessfulApiResponse<ProductDto>>(`${this.apiUrl}/${id}`, ProductMapper.toDto(product))
+      .put<ISuccessfulApiResponse<ProductDto>>(
+        `${this.apiUrl}/${product.id}`,
+        ProductMapper.toDto(product)
+      )
       .pipe(map(response => ({ ...response, data: ProductMapper.toModel(response.data) })));
   }
 

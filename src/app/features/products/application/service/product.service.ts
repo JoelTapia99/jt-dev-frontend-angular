@@ -5,6 +5,7 @@ import { DeleteProductUseCaseService } from '@products/application/useCases/dele
 import { Observable } from 'rxjs';
 import { UpdateProductUseCaseService } from '@products/application/useCases/update-product.use-case.service';
 import { CreateProductUseCaseService } from '@products/application/useCases/create-product.use-case.service';
+import { ISuccessfulApiResponse } from '@shared/domain/models/ApiResponse.model';
 
 @Injectable()
 export class ProductService {
@@ -17,19 +18,15 @@ export class ProductService {
     return this.productHttpRepository.getAll();
   }
 
-  public createProduct(product: IProduct) {
+  public createProduct(product: IProduct): Observable<ISuccessfulApiResponse<IProduct>> {
     return this.createProductUseCaseService.execute(product);
   }
 
-  public updateProduct(product: IProduct) {
+  public updateProduct(product: IProduct): Observable<ISuccessfulApiResponse<IProduct>> {
     return this.updateProductUseCaseService.execute(product);
   }
 
   public deleteProduct(id: IProduct['id']): Observable<{ message: string }> {
     return this.deleteProductUseCaseService.execute(id);
-  }
-
-  public existsById(id: IProduct['id']) {
-    return this.productHttpRepository.existsById(id);
   }
 }

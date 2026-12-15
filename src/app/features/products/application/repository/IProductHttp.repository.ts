@@ -23,13 +23,9 @@ export abstract class IProductHttpRepository {
    * Actualiza el producto identificado por el ID indicado.
    *
    * @param product - Datos actualizados del producto.
-   * @param id - Identificador del producto en la ruta de la petición.
    * @returns Observable que emite el producto actualizado y el mensaje de la API.
    */
-  public abstract update(
-    product: IProduct,
-    id: IProduct['id']
-  ): Observable<ISuccessfulApiResponse<IProduct>>;
+  public abstract update(product: IProduct): Observable<ISuccessfulApiResponse<IProduct>>;
 
   /**
    * Elimina un producto por su identificador.

@@ -3,17 +3,18 @@ import { IProductHttpRepository } from '@products/application/repository/IProduc
 import { Observable, switchMap, throwError } from 'rxjs';
 import { ProductNotFoundException } from '@shared/application/exceptions/entity-not-found.exception';
 import { IProduct } from '@products/domain/model/Product.model';
+import { ISuccessfulApiResponse } from '@shared/domain/models/ApiResponse.model';
 
 @Service()
 export class UpdateProductUseCaseService {
   private readonly ENTITY_NAME = 'producto';
   private readonly productHttpRepository = inject(IProductHttpRepository);
 
-  public execute(product: IProduct): Observable<{ message: string }> {
+  public execute(product: IProduct): Observable<ISuccessfulApiResponse<IProduct>> {
     return this.updateIfIdExists(product);
   }
 
-  private updateIfIdExists(product: IProduct): Observable<{ message: string }> {
+  private updateIfIdExists(product: IProduct): Observable<ISuccessfulApiResponse<IProduct>> {
     return this.productHttpRepository.existsById(product.id).pipe(
       switchMap((exists: boolean) => {
         if (!exists) {
@@ -25,7 +26,7 @@ export class UpdateProductUseCaseService {
     );
   }
 
-  private updateProduct(product: IProduct): Observable<{ message: string }> {
-    return this.productHttpRepository.update(product, product.id);
+  private updateProduct(product: IProduct): Observable<ISuccessfulApiResponse<IProduct>> {
+    return this.productHttpRepository.update(product);
   }
 }

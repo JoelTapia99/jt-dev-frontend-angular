@@ -5,6 +5,7 @@ import { finalize, Observable } from 'rxjs';
 import { Paginator } from '@shared/application/utils/Pagination.util';
 import { ProductService } from '@products/application/service/product.service';
 import { SpinnerService } from '@shared/presentation/services/spinner.service';
+import { ISuccessfulApiResponse } from '@shared/domain/models/ApiResponse.model';
 
 @Injectable()
 export class ProductStore {
@@ -67,31 +68,20 @@ export class ProductStore {
     return this.productService.deleteProduct(id).pipe(finalize(() => this.spinnerService.hide()));
   }
 
-  public createProduct(product: IProduct): void {
-    this.executeAction(() => this.productService.createProduct(product));
-  }
-
-  public updateProduct(product: IProduct): void {
-    this.executeAction(() => this.productService.updateProduct(product));
-  }
-
-  private executeAction(action: () => ReturnType<ProductService['createProduct']>): void {
-    this.actionStatus.set('idle');
-
+  public createProduct(product: IProduct): Observable<ISuccessfulApiResponse<IProduct>> {
     this.spinnerService.show();
 
-    action()
-      .pipe(
-        finalize(() => this.spinnerService.hide()),
-        takeUntilDestroyed(this.destroyRef)
-      )
-      .subscribe({
-        next: () => this.actionStatus.set('success'),
-        error: () => {
-          this.hasError.set(true);
-          this.actionStatus.set('error');
-        },
-      });
+    return this.productService
+      .createProduct(product)
+      .pipe(finalize(() => this.spinnerService.hide()));
+  }
+
+  public updateProduct(product: IProduct): Observable<ISuccessfulApiResponse<IProduct>> {
+    this.spinnerService.show();
+
+    return this.productService
+      .updateProduct(product)
+      .pipe(finalize(() => this.spinnerService.hide()));
   }
 
   private matchesSearch(product: IProduct, term: string): boolean {

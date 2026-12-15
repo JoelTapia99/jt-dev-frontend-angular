@@ -1,0 +1,27 @@
+.app-alert {
+  margin: var(--spacing-4) auto 0;
+  width: min(var(--container-max-width), calc(100% - var(--spacing-8)));
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-md);
+  background: #feecec;
+  color: var(--color-danger);
+  padding: var(--spacing-3) var(--spacing-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+}
+
+.app-alert__message {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+.app-alert__close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: var(--font-size-xl);
+  line-height: 1;
+}

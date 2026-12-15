@@ -1,0 +1,13 @@
+@if (applicationErrorService.currentError(); as error) {
+  <section class="app-alert" role="alert" aria-live="assertive">
+    <p class="app-alert__message">{{ error.message }}</p>
+    <button
+      type="button"
+      class="app-alert__close"
+      (click)="clearError()"
+      aria-label="Cerrar alerta de error"
+    >
+      ×
+    </button>
+  </section>
+}

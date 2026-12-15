@@ -28,6 +28,7 @@ import {
   trimmedRequiredValidator,
 } from '@products/presentation/validators/product-form.validators';
 import { SpinnerService } from '@shared/presentation/services/spinner.service';
+import { ApplicationErrorService } from '@shared/presentation/services/application-error.service';
 
 type ProductFormGroup = FormGroup<{
   [PRODUCT_FORM_KEYS.id]: FormControl<string>;
@@ -55,6 +56,7 @@ export class ProductDetailsComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly spinnerService = inject(SpinnerService);
+  private readonly applicationErrorService = inject(ApplicationErrorService);
 
   public readonly form: ProductFormGroup = this.getInitForm();
   public readonly formKeys = PRODUCT_FORM_KEYS;
@@ -139,8 +141,11 @@ export class ProductDetailsComponent implements OnInit {
         : this.productStore.createProduct(product);
 
     saveAction.subscribe({
-      next: () => this.navigateToProductsList(),
-      error: () => console.error('Error saving product'),
+      next: () => {
+        this.applicationErrorService.clear();
+        this.navigateToProductsList();
+      },
+      error: (error: unknown) => this.applicationErrorService.set(error),
     });
   }
 

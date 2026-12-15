@@ -6,12 +6,14 @@ import { Paginator } from '@shared/application/utils/Pagination.util';
 import { ProductService } from '@products/application/service/product.service';
 import { SpinnerService } from '@shared/presentation/services/spinner.service';
 import { ISuccessfulApiResponse } from '@shared/domain/models/ApiResponse.model';
+import { ApplicationErrorService } from '@shared/presentation/services/application-error.service';
 
 @Injectable()
 export class ProductStore {
   private readonly destroyRef = inject(DestroyRef);
   private readonly productService = inject(ProductService);
   private readonly spinnerService = inject(SpinnerService);
+  private readonly applicationErrorService = inject(ApplicationErrorService);
 
   public readonly allProducts = signal<IProduct[]>([]);
   public readonly paginator = new Paginator<IProduct>(this.allProducts());
@@ -53,8 +55,12 @@ export class ProductStore {
           this.allProducts.set(response.data);
           this.paginator.setData(response.data, true);
           this.hasError.set(false);
+          this.applicationErrorService.clear();
         },
-        error: () => this.hasError.set(true),
+        error: (error: unknown) => {
+          this.hasError.set(true);
+          this.applicationErrorService.set(error);
+        },
       });
   }
 

@@ -5,10 +5,7 @@ import {
   provideHttpClient,
   withInterceptors,
 } from '@angular/common/http';
-import {
-  HttpTestingController,
-  provideHttpClientTesting,
-} from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom, throwError } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -48,9 +45,7 @@ describe('applicationErrorInterceptor', () => {
   });
 
   it('passes successful responses through without setting an application error', async () => {
-    const responsePromise = firstValueFrom(
-      httpClient.get<{ message: string }>('/test')
-    );
+    const responsePromise = firstValueFrom(httpClient.get<{ message: string }>('/test'));
     const request = httpTestingController.expectOne('/test');
 
     request.flush({ message: 'Success' });
@@ -72,19 +67,15 @@ describe('applicationErrorInterceptor', () => {
     expect(applicationErrorService.set).toHaveBeenCalledOnce();
 
     const reportedError = applicationErrorService.set.mock.calls[0][0];
+
     expect(reportedError).toBeInstanceOf(HttpErrorResponse);
   });
 
   it('does not report an ApplicationException and rethrows it unchanged', async () => {
-    const applicationError = new EntityAlreadyExistsException(
-      'producto',
-      'pro'
-    );
+    const applicationError = new EntityAlreadyExistsException('producto', 'pro');
     const request = new HttpRequest('GET', '/test');
     const response$ = TestBed.runInInjectionContext(() =>
-      applicationErrorInterceptor(request, () =>
-        throwError(() => applicationError)
-      )
+      applicationErrorInterceptor(request, () => throwError(() => applicationError))
     );
 
     await expect(firstValueFrom(response$)).rejects.toBe(applicationError);

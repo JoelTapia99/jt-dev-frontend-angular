@@ -71,8 +71,8 @@ export class ProductStore {
     this.executeAction(() => this.productService.createProduct(product));
   }
 
-  public updateProduct(product: IProduct, id: IProduct['id']): void {
-    this.executeAction(() => this.productService.updateProduct(product, id));
+  public updateProduct(product: IProduct): void {
+    this.executeAction(() => this.productService.updateProduct(product));
   }
 
   private executeAction(action: () => ReturnType<ProductService['createProduct']>): void {

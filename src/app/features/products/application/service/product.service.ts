@@ -3,22 +3,26 @@ import { IProduct } from '@products/domain/model/Product.model';
 import { IProductHttpRepository } from '@products/application/repository/IProductHttp.repository';
 import { DeleteProductUseCaseService } from '@products/application/useCases/delete-product.use-case.service';
 import { Observable } from 'rxjs';
+import { UpdateProductUseCaseService } from '@products/application/useCases/update-product.use-case.service';
+import { CreateProductUseCaseService } from '@products/application/useCases/create-product.use-case.service';
 
 @Injectable()
 export class ProductService {
   private readonly productHttpRepository = inject(IProductHttpRepository);
   private readonly deleteProductUseCaseService = inject(DeleteProductUseCaseService);
+  private readonly createProductUseCaseService = inject(CreateProductUseCaseService);
+  private readonly updateProductUseCaseService = inject(UpdateProductUseCaseService);
 
   public getAllProducts() {
     return this.productHttpRepository.getAll();
   }
 
   public createProduct(product: IProduct) {
-    return this.productHttpRepository.create(product);
+    return this.createProductUseCaseService.execute(product);
   }
 
-  public updateProduct(product: IProduct, id: IProduct['id']) {
-    return this.productHttpRepository.update(product, id);
+  public updateProduct(product: IProduct) {
+    return this.updateProductUseCaseService.execute(product);
   }
 
   public deleteProduct(id: IProduct['id']): Observable<{ message: string }> {

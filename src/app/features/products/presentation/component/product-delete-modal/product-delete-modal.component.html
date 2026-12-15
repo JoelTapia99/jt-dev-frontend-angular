@@ -1,0 +1,24 @@
+<div class="modal-backdrop" role="presentation">
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <h2 id="modal-title" class="modal-title">
+        ¿Estás seguro de eliminar el producto ({{ productTitle() }})?
+      </h2>
+    </div>
+
+    <footer class="modal-actions flex items-center gap-4">
+      <button
+        type="button"
+        class="btn btn-secondary modal-button font-bold"
+        (click)="cancelClick.emit()">
+        Cancelar
+      </button>
+      <button
+        type="button"
+        class="btn btn-primary modal-button font-bold"
+        (click)="confirmClick.emit()">
+        Confirmar
+      </button>
+    </footer>
+  </section>
+</div>

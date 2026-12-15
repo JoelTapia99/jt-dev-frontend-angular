@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { addYears } from '@shared/domain/validations/date.validations';
+import { addYears } from '@shared/domain/validations/date/date.validations';
 import { ProductValidationError } from '@products/domain/errors/product-validation.error';
 import { Product, PRODUCT_VALIDATION_RULES } from './Product.model';
 

@@ -3,7 +3,7 @@ import {
   isSameDate,
   isSameOrAfterDate,
   isValidDate,
-} from '@shared/domain/validations/date.validations';
+} from '@shared/domain/validations/date/date.validations';
 import { ProductValidationError } from '@products/domain/errors/product-validation.error';
 
 export const PRODUCT_VALIDATION_RULES = {

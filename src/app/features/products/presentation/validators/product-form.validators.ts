@@ -4,7 +4,7 @@ import {
   isSameDate,
   isSameOrAfterDate,
   isValidDate,
-} from '@shared/domain/validations/date.validations';
+} from '@shared/domain/validations/date/date.validations';
 
 export function trimmedRequiredValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {

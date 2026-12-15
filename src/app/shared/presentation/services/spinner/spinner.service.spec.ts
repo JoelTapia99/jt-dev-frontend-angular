@@ -18,6 +18,7 @@ describe('SpinnerService', () => {
 
   it('hides the spinner', () => {
     const service = new SpinnerService();
+
     service.show();
 
     service.hide();

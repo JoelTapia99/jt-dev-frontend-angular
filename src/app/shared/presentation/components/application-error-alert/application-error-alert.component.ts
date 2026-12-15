@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { ApplicationErrorService } from '@shared/presentation/services/application-error.service';
+import { ApplicationErrorService } from '@shared/presentation/services/application-error/application-error.service';
 
 @Component({
   selector: 'tcs-application-error-alert',

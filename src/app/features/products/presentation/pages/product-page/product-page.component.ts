@@ -6,7 +6,7 @@ import { ProductDeleteModalComponent } from '@products/presentation/component/pr
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
 import { SpinnerService } from '@shared/presentation/services/spinner/spinner.service';
-import { ApplicationErrorService } from '@shared/presentation/services/application-error.service';
+import { ApplicationErrorService } from '@shared/presentation/services/application-error/application-error.service';
 
 @Component({
   selector: 'tcs-product-page',

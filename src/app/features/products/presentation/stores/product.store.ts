@@ -4,17 +4,18 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize, Observable } from 'rxjs';
 import { Paginator } from '@shared/application/utils/Pagination.util';
 import { ProductService } from '@products/application/service/product.service';
+import { SpinnerService } from '@shared/presentation/services/spinner.service';
 
 @Injectable()
 export class ProductStore {
   private readonly destroyRef = inject(DestroyRef);
   private readonly productService = inject(ProductService);
+  private readonly spinnerService = inject(SpinnerService);
 
   public readonly allProducts = signal<IProduct[]>([]);
   public readonly paginator = new Paginator<IProduct>(this.allProducts());
 
   public readonly hasError = signal<boolean>(false);
-  public readonly loading = signal<boolean>(false);
   public readonly actionStatus = signal<'idle' | 'success' | 'error'>('idle');
 
   public searchProducts(searchTerm: string): void {
@@ -38,11 +39,12 @@ export class ProductStore {
   }
 
   public getAllProducts() {
-    this.loading.set(true);
+    this.spinnerService.show();
+
     this.productService
       .getAllProducts()
       .pipe(
-        finalize(() => this.loading.set(false)),
+        finalize(() => this.spinnerService.hide()),
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe({
@@ -60,7 +62,9 @@ export class ProductStore {
   }
 
   public deleteProduct(id: IProduct['id']): Observable<{ message: string }> {
-    return this.productService.deleteProduct(id);
+    this.spinnerService.show();
+
+    return this.productService.deleteProduct(id).pipe(finalize(() => this.spinnerService.hide()));
   }
 
   public createProduct(product: IProduct): void {
@@ -72,11 +76,13 @@ export class ProductStore {
   }
 
   private executeAction(action: () => ReturnType<ProductService['createProduct']>): void {
-    this.loading.set(true);
     this.actionStatus.set('idle');
+
+    this.spinnerService.show();
+
     action()
       .pipe(
-        finalize(() => this.loading.set(false)),
+        finalize(() => this.spinnerService.hide()),
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe({

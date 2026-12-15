@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Component, computed, DestroyRef, inject, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {
   FormControl,
   FormGroup,
@@ -16,7 +16,7 @@ import {
 import { DEFAULT_DATE_FORMAT } from '@shared/domain/constants/date.constants';
 import { PRODUCT_FORM_KEYS } from '@products/presentation/enums/product-form-keys.enum';
 import { ProductStore } from '@products/application/store/product.store';
-import { IProduct, Product, PRODUCT_VALIDATION_RULES} from '@products/domain/model/Product.model';
+import { IProduct, Product, PRODUCT_VALIDATION_RULES } from '@products/domain/model/Product.model';
 import { isNotNullish } from '@shared/application/utils/validation.util';
 import { trimObjectValues } from '@shared/application/utils/object.util';
 import { FormErrorDirective } from '@shared/presentation/directives/form-error.directive';
@@ -52,6 +52,7 @@ export class ProductDetailsComponent implements OnInit {
   private readonly datePipe = inject(DatePipe);
   private readonly productStore = inject(ProductStore);
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
 
   public readonly form: ProductFormGroup = this.getInitForm();
   public readonly formKeys = PRODUCT_FORM_KEYS;
@@ -137,11 +138,13 @@ export class ProductDetailsComponent implements OnInit {
 
     if (this.productId) {
       this.productStore.updateProduct(product, this.productId);
+      void this.router.navigate(['/productsList']);
 
       return;
     }
 
     this.productStore.createProduct(product);
+    void this.router.navigate(['/productsList']);
   }
 
   public resetForm(): void {

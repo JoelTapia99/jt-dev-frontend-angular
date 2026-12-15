@@ -5,7 +5,7 @@ import { ProductStore } from '@products/presentation/stores/product/product.stor
 import { ProductDeleteModalComponent } from '@products/presentation/component/product-delete-modal/product-delete-modal.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
-import { SpinnerService } from '@shared/presentation/services/spinner.service';
+import { SpinnerService } from '@shared/presentation/services/spinner/spinner.service';
 import { ApplicationErrorService } from '@shared/presentation/services/application-error.service';
 
 @Component({

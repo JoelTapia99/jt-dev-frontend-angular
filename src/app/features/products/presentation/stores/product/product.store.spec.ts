@@ -3,7 +3,7 @@ import { firstValueFrom, of, throwError } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { IProduct } from '@products/domain/model/product/Product.model';
 import { ProductService } from '@products/application/service/product.service';
-import { SpinnerService } from '@shared/presentation/services/spinner.service';
+import { SpinnerService } from '@shared/presentation/services/spinner/spinner.service';
 import { ApplicationErrorService } from '@shared/presentation/services/application-error.service';
 import { ISuccessfulApiResponse } from '@shared/domain/models/ApiResponse.model';
 import { ProductStore } from './product.store';

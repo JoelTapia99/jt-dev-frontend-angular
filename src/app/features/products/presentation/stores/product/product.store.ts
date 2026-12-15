@@ -4,7 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize, Observable } from 'rxjs';
 import { Paginator } from '@shared/application/utils/Pagination.util';
 import { ProductService } from '@products/application/service/product.service';
-import { SpinnerService } from '@shared/presentation/services/spinner.service';
+import { SpinnerService } from '@shared/presentation/services/spinner/spinner.service';
 import { ISuccessfulApiResponse } from '@shared/domain/models/ApiResponse.model';
 import { ApplicationErrorService } from '@shared/presentation/services/application-error.service';
 

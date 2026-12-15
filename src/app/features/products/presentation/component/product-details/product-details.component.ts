@@ -27,7 +27,7 @@ import {
   trimmedLengthRangeValidator,
   trimmedRequiredValidator,
 } from '@products/presentation/validators/product-form.validators';
-import { SpinnerService } from '@shared/presentation/services/spinner.service';
+import { SpinnerService } from '@shared/presentation/services/spinner/spinner.service';
 import { ApplicationErrorService } from '@shared/presentation/services/application-error.service';
 import { ApplicationException } from '@shared/application/exceptions/application.exception';
 

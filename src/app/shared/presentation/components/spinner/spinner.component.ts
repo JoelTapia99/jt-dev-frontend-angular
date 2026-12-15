@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { SpinnerService } from '@shared/presentation/services/spinner.service';
+import { SpinnerService } from '@shared/presentation/services/spinner/spinner.service';
 
 @Component({
   selector: 'tcs-spinner',

@@ -27,6 +27,7 @@ import {
   trimmedLengthRangeValidator,
   trimmedRequiredValidator,
 } from '@products/presentation/validators/product-form.validators';
+import { SpinnerService } from '@shared/presentation/services/spinner.service';
 
 type ProductFormGroup = FormGroup<{
   [PRODUCT_FORM_KEYS.id]: FormControl<string>;
@@ -53,11 +54,12 @@ export class ProductDetailsComponent implements OnInit {
   private readonly productStore = inject(ProductStore);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly spinnerService = inject(SpinnerService);
 
   public readonly form: ProductFormGroup = this.getInitForm();
   public readonly formKeys = PRODUCT_FORM_KEYS;
   public readonly productId = this.route.snapshot.paramMap.get('id');
-  public readonly loading = this.productStore.loading;
+  public readonly loading = this.spinnerService.visible;
   public readonly formErrorMessages = FORM_ERROR_MESSAGES;
 
   public readonly isUpdateMode = computed<boolean>(() => isNotNullish(this.productId));
@@ -132,7 +134,7 @@ export class ProductDetailsComponent implements OnInit {
     if (!product) return;
 
     if (this.productId) {
-      this.productStore.updateProduct(product, this.productId);
+      this.productStore.updateProduct(product);
       this.navigateToProductsList();
 
       return;

@@ -1,15 +1,43 @@
-import { Component, computed, inject, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { DEFAULT_PRODUCT_FORM_VALUES } from '@products/presentation/constants/product-details.constants';
 import { DatePipe } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Component, computed, DestroyRef, inject, OnInit } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import {
+  FormControl,
+  FormGroup,
+  NonNullableFormBuilder,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import {
+  DEFAULT_PRODUCT_FORM_VALUES,
+  FORM_ERROR_MESSAGES,
+} from '@products/presentation/constants/product-details.constants';
 import { DEFAULT_DATE_FORMAT } from '@shared/domain/constants/date.constants';
 import { PRODUCT_FORM_KEYS } from '@products/presentation/enums/product-form-keys.enum';
 import { ProductStore } from '@products/application/store/product.store';
-import { IProduct, Product } from '@products/domain/model/Product.model';
-import { isNotNullish, isNullish } from '@shared/application/utils/validation.util';
+import { IProduct, Product, PRODUCT_VALIDATION_RULES} from '@products/domain/model/Product.model';
+import { isNotNullish } from '@shared/application/utils/validation.util';
 import { trimObjectValues } from '@shared/application/utils/object.util';
-import {FormErrorDirective} from "@shared/presentation/directives/form-error.directive";
+import { FormErrorDirective } from '@shared/presentation/directives/form-error.directive';
+import {
+  parseDateInputValue,
+  releaseDateTodayOrAfterValidator,
+  revisionDateOneYearAfterReleaseValidator,
+  trimmedLengthRangeValidator,
+  trimmedRequiredValidator,
+} from '@products/presentation/validators/product-form.validators';
+
+type ProductFormGroup = FormGroup<{
+  [PRODUCT_FORM_KEYS.id]: FormControl<string>;
+  [PRODUCT_FORM_KEYS.name]: FormControl<string>;
+  [PRODUCT_FORM_KEYS.description]: FormControl<string>;
+  [PRODUCT_FORM_KEYS.logo]: FormControl<string>;
+  [PRODUCT_FORM_KEYS.dateRelease]: FormControl<string>;
+  [PRODUCT_FORM_KEYS.dateRevision]: FormControl<string>;
+}>;
+
+type ProductFormValue = ReturnType<ProductFormGroup['getRawValue']>;
 
 @Component({
   selector: 'tcs-product-page',
@@ -19,70 +47,101 @@ import {FormErrorDirective} from "@shared/presentation/directives/form-error.dir
   styleUrls: ['./product-details.component.css'],
 })
 export class ProductDetailsComponent implements OnInit {
-  private readonly fb = inject(FormBuilder);
+  private readonly fb = inject(NonNullableFormBuilder);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly datePipe = inject(DatePipe);
   private readonly productStore = inject(ProductStore);
   private readonly route = inject(ActivatedRoute);
 
-  public readonly form: FormGroup = this.getInitForm();
+  public readonly form: ProductFormGroup = this.getInitForm();
   public readonly formKeys = PRODUCT_FORM_KEYS;
   public readonly productId = this.route.snapshot.paramMap.get('id');
   public readonly loading = this.productStore.loading;
+  public readonly formErrorMessages = FORM_ERROR_MESSAGES;
 
   public readonly isUpdateMode = computed<boolean>(() => isNotNullish(this.productId));
 
   public ngOnInit(): void {
+    this.form.controls[PRODUCT_FORM_KEYS.dateRelease].valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.form.controls[PRODUCT_FORM_KEYS.dateRevision].updateValueAndValidity({
+          onlySelf: true,
+        });
+      });
+
     if (this.isUpdateMode()) {
       this.updateFormWithProductSelected();
     }
   }
 
-  public getInitForm(): FormGroup {
+  public getInitForm(): ProductFormGroup {
     return this.fb.group({
       [PRODUCT_FORM_KEYS.id]: [
         DEFAULT_PRODUCT_FORM_VALUES.id,
-        [Validators.required, Validators.minLength(3), Validators.maxLength(10)],
+        [
+          trimmedRequiredValidator(),
+          trimmedLengthRangeValidator(
+            PRODUCT_VALIDATION_RULES.id.minLength,
+            PRODUCT_VALIDATION_RULES.id.maxLength
+          ),
+        ],
       ],
       [PRODUCT_FORM_KEYS.name]: [
         DEFAULT_PRODUCT_FORM_VALUES.name,
-        [Validators.required, Validators.minLength(6), Validators.maxLength(100)],
+        [
+          trimmedRequiredValidator(),
+          trimmedLengthRangeValidator(
+            PRODUCT_VALIDATION_RULES.name.minLength,
+            PRODUCT_VALIDATION_RULES.name.maxLength
+          ),
+        ],
       ],
       [PRODUCT_FORM_KEYS.description]: [
         DEFAULT_PRODUCT_FORM_VALUES.description,
-        [Validators.required, Validators.minLength(10), Validators.maxLength(200)],
+        [
+          trimmedRequiredValidator(),
+          trimmedLengthRangeValidator(
+            PRODUCT_VALIDATION_RULES.description.minLength,
+            PRODUCT_VALIDATION_RULES.description.maxLength
+          ),
+        ],
       ],
-      [PRODUCT_FORM_KEYS.logo]: [DEFAULT_PRODUCT_FORM_VALUES.logo, Validators.required],
+      [PRODUCT_FORM_KEYS.logo]: [DEFAULT_PRODUCT_FORM_VALUES.logo, trimmedRequiredValidator()],
       [PRODUCT_FORM_KEYS.dateRelease]: [
         this.getDateFormated(DEFAULT_PRODUCT_FORM_VALUES.dateRelease),
-        Validators.required,
+        [Validators.required, releaseDateTodayOrAfterValidator()],
       ],
       [PRODUCT_FORM_KEYS.dateRevision]: [
         this.getDateFormated(DEFAULT_PRODUCT_FORM_VALUES.dateRevision),
-        Validators.required,
+        [
+          Validators.required,
+          revisionDateOneYearAfterReleaseValidator(
+            PRODUCT_FORM_KEYS.dateRelease,
+            PRODUCT_VALIDATION_RULES.revisionYearsAfterRelease
+          ),
+        ],
       ],
     });
   }
 
   public submitForm(): void {
-    const formValue = trimObjectValues(this.form.getRawValue());
+    this.form.markAllAsTouched();
 
     if (this.form.invalid) return;
 
-    try {
-      const product = Product.validate(formValue as Product);
+    const formValue = trimObjectValues(this.form.getRawValue());
+    const product = this.mapFormToProduct(formValue);
 
-      if (this.isUpdateMode()) {
-        const productId = this.productId;
+    if (!product) return;
 
-        this.productStore.updateProduct(product, productId!);
+    if (this.productId) {
+      this.productStore.updateProduct(product, this.productId);
 
-        return;
-      }
-
-      this.productStore.createProduct(product);
-    } catch (error) {
-      console.warn('Product validation error', error);
+      return;
     }
+
+    this.productStore.createProduct(product);
   }
 
   public resetForm(): void {
@@ -109,9 +168,9 @@ export class ProductDetailsComponent implements OnInit {
 
     const productToEdit = this.productStore.getById(productId);
 
-    if (isNullish(productToEdit)) return;
+    if (!productToEdit) return;
 
-    this.patchFormWithProduct(productToEdit!);
+    this.patchFormWithProduct(productToEdit);
     this.form.get(PRODUCT_FORM_KEYS.id)?.disable();
   }
 
@@ -124,5 +183,21 @@ export class ProductDetailsComponent implements OnInit {
       [PRODUCT_FORM_KEYS.dateRelease]: this.getDateFormated(product.dateRelease),
       [PRODUCT_FORM_KEYS.dateRevision]: this.getDateFormated(product.dateRevision),
     });
+  }
+
+  private mapFormToProduct(formValue: ProductFormValue): Product | null {
+    const dateRelease = parseDateInputValue(formValue[PRODUCT_FORM_KEYS.dateRelease]);
+    const dateRevision = parseDateInputValue(formValue[PRODUCT_FORM_KEYS.dateRevision]);
+
+    if (!dateRelease || !dateRevision) return null;
+
+    return new Product(
+      formValue[PRODUCT_FORM_KEYS.id],
+      formValue[PRODUCT_FORM_KEYS.name],
+      formValue[PRODUCT_FORM_KEYS.description],
+      formValue[PRODUCT_FORM_KEYS.logo],
+      dateRelease,
+      dateRevision
+    );
   }
 }

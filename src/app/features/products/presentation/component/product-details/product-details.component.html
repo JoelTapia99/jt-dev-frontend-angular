@@ -12,8 +12,7 @@
             id="product-id"
             type="text"
             [formControlName]="formKeys.id"
-            tcsFormError
-
+            [tcsFormError]="formErrorMessages[formKeys.id]"
           />
         </div>
         <div class="form-group">
@@ -23,7 +22,7 @@
             id="product-name"
             type="text"
             [formControlName]="formKeys.name"
-            tcsFormError
+            [tcsFormError]="formErrorMessages[formKeys.name]"
           />
         </div>
         <div class="form-group">
@@ -33,7 +32,7 @@
             id="product-description"
             type="text"
             [formControlName]="formKeys.description"
-            tcsFormError
+            [tcsFormError]="formErrorMessages[formKeys.description]"
           />
         </div>
         <div class="form-group">
@@ -43,7 +42,7 @@
             id="product-logo"
             type="text"
             [formControlName]="formKeys.logo"
-            tcsFormError
+            [tcsFormError]="formErrorMessages[formKeys.logo]"
           />
         </div>
         <div class="form-group">
@@ -53,7 +52,7 @@
             id="release-date"
             type="date"
             [formControlName]="formKeys.dateRelease"
-            tcsFormError
+            [tcsFormError]="formErrorMessages[formKeys.dateRelease]"
           />
         </div>
         <div class="form-group">
@@ -63,7 +62,7 @@
             id="review-date"
             type="date"
             [formControlName]="formKeys.dateRevision"
-            tcsFormError
+            [tcsFormError]="formErrorMessages[formKeys.dateRevision]"
           />
         </div>
       </div>

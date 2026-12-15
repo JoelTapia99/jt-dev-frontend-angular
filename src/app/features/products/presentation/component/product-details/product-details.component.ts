@@ -150,6 +150,12 @@ export class ProductDetailsComponent implements OnInit {
   }
 
   public resetForm(): void {
+    if (this.isUpdateMode()) {
+      this.updateFormWithProductSelected();
+
+      return;
+    }
+
     this.form.reset({
       [PRODUCT_FORM_KEYS.id]: '',
       [PRODUCT_FORM_KEYS.name]: '',
@@ -173,7 +179,11 @@ export class ProductDetailsComponent implements OnInit {
 
     const productToEdit = this.productStore.getById(productId);
 
-    if (!productToEdit) return;
+    if (!productToEdit) {
+      this.navigateToProductsList();
+
+      return;
+    }
 
     this.patchFormWithProduct(productToEdit);
     this.form.get(PRODUCT_FORM_KEYS.id)?.disable();

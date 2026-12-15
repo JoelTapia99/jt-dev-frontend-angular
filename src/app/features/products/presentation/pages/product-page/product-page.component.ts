@@ -5,6 +5,7 @@ import { ProductStore } from '@products/presentation/stores/product.store';
 import { ProductDeleteModalComponent } from '@products/presentation/component/product-delete-modal/product-delete-modal.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
+import { SpinnerService } from '@shared/presentation/services/spinner.service';
 
 @Component({
   selector: 'tcs-product-page',
@@ -15,8 +16,9 @@ import { finalize } from 'rxjs';
 export class ProductPageComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly productStore = inject(ProductStore);
+  private readonly spinnerService = inject(SpinnerService);
 
-  public readonly loading = computed(() => this.productStore.loading());
+  public readonly loading = this.spinnerService.visible;
   public readonly loadFailed = computed(() => this.productStore.hasError());
   public readonly paginator = this.productStore.paginator;
   public readonly productIdToDelete = signal<string | undefined>(undefined);

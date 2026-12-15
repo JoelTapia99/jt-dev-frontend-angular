@@ -1,5 +1,5 @@
 import { IProduct } from '@products/domain/model/product/Product.model';
-import { formatDateOnly, parseDateOnly } from '@shared/application/utils/date.util';
+import { formatDateOnly, parseDateOnly } from '@shared/application/utils/date/date.util';
 import { ProductDto } from '../dto/Product.dto';
 
 export class ProductMapper {

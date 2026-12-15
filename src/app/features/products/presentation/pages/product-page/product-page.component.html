@@ -51,17 +51,20 @@
               <td>{{ product.description }}</td>
               <td>{{ product.dateRelease }}</td>
               <td>{{ product.dateRevision }}</td>
-              <td>
-                <div class="flex gap-4">
-                  <a
-                    class="btn btn-primary font-bold"
-                    [routerLink]="['/products/edit', product.id]">
-                    Editar
-                  </a>
-                  <button type="button" class="btn btn-danger font-bold" (click)="productIdToDelete.set(product.id)">
-                    Eliminar
-                  </button>
-                </div>
+              <td class="actions-cell">
+                <details class="actions-menu" #actionsMenu>
+                  <summary class="actions-menu__trigger" aria-label="Abrir menú de acciones">⋮</summary>
+                  <div class="actions-menu__content">
+                    <a class="actions-menu__item" [routerLink]="['/products/edit', product.id]">Editar</a>
+                    <button
+                      type="button"
+                      class="actions-menu__item actions-menu__item--danger"
+                      (click)="productIdToDelete.set(product.id); actionsMenu.removeAttribute('open')"
+                    >
+                      Eliminar
+                    </button>
+                  </div>
+                </details>
               </td>
             </tr>
           } @empty {

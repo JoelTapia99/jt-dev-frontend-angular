@@ -19,7 +19,6 @@ export class ProductStore {
   public readonly paginator = new Paginator<IProduct>(this.allProducts());
 
   public readonly hasError = signal<boolean>(false);
-  public readonly actionStatus = signal<'idle' | 'success' | 'error'>('idle');
 
   public searchProducts(searchTerm: string): void {
     const matchedProducts: IProduct[] = [];

@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Component, computed, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {
   FormControl,
@@ -29,6 +29,7 @@ import {
 } from '@products/presentation/validators/product-form.validators';
 import { SpinnerService } from '@shared/presentation/services/spinner.service';
 import { ApplicationErrorService } from '@shared/presentation/services/application-error.service';
+import { ApplicationException } from '@shared/application/exceptions/application.exception';
 
 type ProductFormGroup = FormGroup<{
   [PRODUCT_FORM_KEYS.id]: FormControl<string>;
@@ -63,6 +64,7 @@ export class ProductDetailsComponent implements OnInit {
   public readonly productId = this.route.snapshot.paramMap.get('id');
   public readonly loading = this.spinnerService.visible;
   public readonly formErrorMessages = FORM_ERROR_MESSAGES;
+  public readonly idBusinessErrorMessage = signal('');
 
   public readonly isUpdateMode = computed<boolean>(() => isNotNullish(this.productId));
 
@@ -127,6 +129,7 @@ export class ProductDetailsComponent implements OnInit {
 
   public submitForm(): void {
     this.form.markAllAsTouched();
+    this.clearIdBusinessError();
 
     if (this.form.invalid) return;
 
@@ -142,14 +145,29 @@ export class ProductDetailsComponent implements OnInit {
 
     saveAction.subscribe({
       next: () => {
+        this.clearIdBusinessError();
         this.applicationErrorService.clear();
         this.navigateToProductsList();
       },
-      error: (error: unknown) => this.applicationErrorService.set(error),
+      error: (error: unknown) => {
+        if (!(error instanceof ApplicationException)) {
+          this.applicationErrorService.set(error);
+
+          return;
+        }
+
+        if (this.setIdBusinessError(error)) {
+          return;
+        }
+
+        this.applicationErrorService.set(error);
+      },
     });
   }
 
   public resetForm(): void {
+    this.clearIdBusinessError();
+
     if (this.isUpdateMode()) {
       this.updateFormWithProductSelected();
 
@@ -186,7 +204,7 @@ export class ProductDetailsComponent implements OnInit {
     }
 
     this.patchFormWithProduct(productToEdit);
-    this.form.get(PRODUCT_FORM_KEYS.id)?.disable();
+    this.form.controls[PRODUCT_FORM_KEYS.id].disable();
   }
 
   private patchFormWithProduct(product: IProduct): void {
@@ -224,6 +242,30 @@ export class ProductDetailsComponent implements OnInit {
           onlySelf: true,
         });
       });
+  }
+
+  private setIdBusinessError(error: ApplicationException): boolean {
+    if (error.code === 'ENTITY_ALREADY_EXISTS') {
+      this.form.controls[PRODUCT_FORM_KEYS.id].markAsTouched();
+      this.idBusinessErrorMessage.set('El id ya existe');
+      this.applicationErrorService.clear();
+
+      return true;
+    }
+
+    if (error.code === 'ENTITY_NOT_FOUND') {
+      this.form.controls[PRODUCT_FORM_KEYS.id].markAsTouched();
+      this.idBusinessErrorMessage.set('El id no existe, refresca la pagina');
+      this.applicationErrorService.clear();
+
+      return true;
+    }
+
+    return false;
+  }
+
+  private clearIdBusinessError(): void {
+    this.idBusinessErrorMessage.set('');
   }
 
   private verifyIfIdExists(id: string | null): void {

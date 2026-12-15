@@ -1,4 +1,5 @@
 import { IProduct } from '@products/domain/model/Product.model';
+import { formatDateOnly, parseDateOnly } from '@shared/application/utils/date.util';
 import { ProductDto } from '../dto/Product.dto';
 
 export class ProductMapper {
@@ -8,8 +9,8 @@ export class ProductMapper {
       name: dto.name,
       description: dto.description,
       logo: dto.logo,
-      dateRelease: dto.date_release ? new Date(dto.date_release) : null,
-      dateRevision: dto.date_revision ? new Date(dto.date_revision) : null,
+      dateRelease: parseDateOnly(dto.date_release),
+      dateRevision: parseDateOnly(dto.date_revision),
     };
   }
 
@@ -23,8 +24,8 @@ export class ProductMapper {
       name: product.name,
       description: product.description,
       logo: product.logo,
-      date_release: product.dateRelease?.toISOString() ?? null,
-      date_revision: product.dateRevision?.toISOString() ?? null,
+      date_release: formatDateOnly(product.dateRelease),
+      date_revision: formatDateOnly(product.dateRevision),
     };
   }
 }

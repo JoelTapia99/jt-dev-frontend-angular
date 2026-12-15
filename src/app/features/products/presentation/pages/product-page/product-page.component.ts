@@ -19,4 +19,10 @@ export class ProductPageComponent implements OnInit {
   public ngOnInit(): void {
     this.productStore.getAllProducts();
   }
+
+  public searchProducts(searchTerm: InputEvent): void {
+    const target = searchTerm.target as HTMLInputElement;
+
+    this.productStore.searchProducts(target.value);
+  }
 }

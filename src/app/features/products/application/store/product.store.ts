@@ -11,12 +11,31 @@ export class ProductStore {
   private readonly productService = inject(ProductService);
 
   public readonly allProducts = signal<IProduct[]>([]);
-
   public readonly paginator = new Paginator<IProduct>(this.allProducts());
 
   public readonly hasError = signal<boolean>(false);
   public readonly loading = signal<boolean>(false);
   public readonly actionStatus = signal<'idle' | 'success' | 'error'>('idle');
+
+  public searchProducts(searchTerm: string): void {
+    const matchedProducts: IProduct[] = [];
+
+    if (!searchTerm) {
+      this.paginator.setData(this.allProducts(), true);
+
+      return;
+    }
+
+    for (const product of this.allProducts()) {
+      const isMatch = this.matchesSearch(product, searchTerm);
+
+      if (isMatch) {
+        matchedProducts.push(product);
+      }
+    }
+
+    this.paginator.setData(matchedProducts, true);
+  }
 
   public getAllProducts() {
     this.loading.set(true);
@@ -63,5 +82,26 @@ export class ProductStore {
           this.actionStatus.set('error');
         },
       });
+  }
+
+  private matchesSearch(product: IProduct, term: string): boolean {
+    if (!term) return true;
+
+    const searchableFields = [
+      product.id,
+      product.name,
+      product.description,
+      product.logo,
+      this.toSearchableDate(product.dateRelease),
+      this.toSearchableDate(product.dateRevision),
+    ];
+
+    return searchableFields.some(field => field.toLowerCase().includes(term));
+  }
+
+  private toSearchableDate(date: Date | null): string {
+    if (!date) return '';
+
+    return date.toISOString().slice(0, 10);
   }
 }

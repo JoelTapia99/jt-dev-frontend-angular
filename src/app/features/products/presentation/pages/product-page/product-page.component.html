@@ -4,7 +4,9 @@
       class="form-control search-field"
       type="search"
       placeholder="Buscar..."
-      aria-label="Buscar productos" />
+      aria-label="Buscar productos"
+      (input)="searchProducts($event)"
+    />
     <a class="btn btn-primary font-bold" routerLink="/products/register">Agregar</a>
   </div>
 

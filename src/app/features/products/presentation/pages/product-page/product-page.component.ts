@@ -1,7 +1,7 @@
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Pagination } from '@shared/presentation/components/pagination/pagination.component';
-import { ProductStore } from '@products/presentation/stores/product.store';
+import { ProductStore } from '@products/presentation/stores/product/product.store';
 import { ProductDeleteModalComponent } from '@products/presentation/component/product-delete-modal/product-delete-modal.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';

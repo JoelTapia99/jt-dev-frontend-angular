@@ -15,7 +15,7 @@ import {
 } from '@products/presentation/constants/product-details.constants';
 import { DEFAULT_DATE_FORMAT } from '@shared/domain/constants/date.constants';
 import { PRODUCT_FORM_KEYS } from '@products/presentation/enums/product-form-keys.enum';
-import { ProductStore } from '@products/presentation/stores/product.store';
+import { ProductStore } from '@products/presentation/stores/product/product.store';
 import { IProduct, Product, PRODUCT_VALIDATION_RULES } from '@products/domain/model/product/Product.model';
 import { isNotNullish } from '@shared/application/utils/validation.util';
 import { trimObjectValues } from '@shared/application/utils/object.util';

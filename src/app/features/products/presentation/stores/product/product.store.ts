@@ -2,7 +2,7 @@ import { DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { IProduct } from '@products/domain/model/product/Product.model';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize, Observable } from 'rxjs';
-import { Paginator } from '@shared/application/utils/Pagination.util';
+import { Paginator } from '@shared/application/utils/Pagination/Pagination.util';
 import { ProductService } from '@products/application/service/product.service';
 import { SpinnerService } from '@shared/presentation/services/spinner/spinner.service';
 import { ISuccessfulApiResponse } from '@shared/domain/models/ApiResponse.model';

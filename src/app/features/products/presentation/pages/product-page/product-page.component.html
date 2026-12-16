@@ -49,8 +49,8 @@
               </td>
               <td>{{ product.name }}</td>
               <td>{{ product.description }}</td>
-              <td>{{ product.dateRelease }}</td>
-              <td>{{ product.dateRevision }}</td>
+              <td>{{ product.dateRelease | date:'shortDate' }}</td>
+              <td>{{ product.dateRevision | date:'shortDate' }}</td>
               <td class="actions-cell">
                 <details class="actions-menu" #actionsMenu>
                   <summary class="actions-menu__trigger" aria-label="Abrir menú de acciones">⋮</summary>

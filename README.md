@@ -13,14 +13,14 @@ La aplicación está desarrollada con Angular y TypeScript, con una organizació
 
 La solución aborda las seis funcionalidades definidas en el reto, correspondientes al alcance funcional solicitado para el perfil Senior, sin que ello implique una certificación de seniority.
 
-| Requisito | Implementación |
-| --- | --- |
-| F1. Listado | Consulta de productos financieros desde una API y presentación en una tabla. |
-| F2. Búsqueda | Filtrado local mediante un campo de texto. |
-| F3. Cantidad de registros | Contador de resultados y selector de 5, 10 o 20 registros, con paginación. |
-| F4. Agregar | Formulario reactivo de registro con validaciones, verificación de ID y reinicio. |
-| F5. Editar | Acceso desde el listado, formulario reutilizado, ID deshabilitado y validaciones. |
-| F6. Eliminar | Confirmación mediante modal, con opciones para cancelar o ejecutar la eliminación. |
+| Requisito                 | Implementación                                                                     |
+|---------------------------|------------------------------------------------------------------------------------|
+| F1. Listado               | Consulta de productos financieros desde una API y presentación en una tabla.       |
+| F2. Búsqueda              | Filtrado local mediante un campo de texto.                                         |
+| F3. Cantidad de registros | Contador de resultados y selector de 5, 10 o 20 registros, con paginación.         |
+| F4. Agregar               | Formulario reactivo de registro con validaciones, verificación de ID y reinicio.   |
+| F5. Editar                | Acceso desde el listado, formulario reutilizado, ID deshabilitado y validaciones.  |
+| F6. Eliminar              | Confirmación mediante modal, con opciones para cancelar o ejecutar la eliminación. |
 
 ### Criterios técnicos
 
@@ -32,21 +32,21 @@ La solución aborda las seis funcionalidades definidas en el reto, correspondien
 
 ## Stack tecnológico
 
-| Tecnología | Uso |
-| --- | --- |
-| Angular 22.3 / Angular CLI 22.3 | Componentes standalone, routing, DI y compilación |
-| TypeScript 6.0 | Tipado y modelado del dominio |
-| RxJS 7.8 | Flujos asíncronos y comunicación HTTP |
-| Angular Signals | Estado reactivo de presentación |
-| CSS | Estilos propios, tokens y componentes visuales reutilizables |
-| Vitest 5.1, jsdom y V8 | Pruebas unitarias y medición de cobertura |
-| ESLint y Prettier | Calidad y formato del código |
+| Tecnología                      | Uso                                                          |
+|---------------------------------|--------------------------------------------------------------|
+| Angular 22.3 / Angular CLI 22.3 | Componentes standalone, routing, DI y compilación            |
+| TypeScript 6.0                  | Tipado y modelado del dominio                                |
+| RxJS 7.8                        | Flujos asíncronos y comunicación HTTP                        |
+| Angular Signals                 | Estado reactivo de presentación                              |
+| CSS                             | Estilos propios, tokens y componentes visuales reutilizables |
+| Vitest 5.1, jsdom y V8          | Pruebas unitarias y medición de cobertura                    |
+| ESLint y Prettier               | Calidad y formato del código                                 |
 
 ## Requisitos previos
 
 - Git.
 - Node.js **24.15.0 o superior dentro de la rama 24.x** (recomendado según las dependencias bloqueadas del proyecto).
-- npm 11.6.2 (versión declarada en `package.json`).
+- npm 11.6.2 (versión superior).
 - Una API compatible de productos financieros ejecutándose en `http://localhost:3002`, para utilizar la aplicación con datos reales. El backend no forma parte de este repositorio.
 
 ## Instalación y ejecución
@@ -68,13 +68,13 @@ Si el backend se ejecuta en otra dirección, modificar `target` en `proxy.conf.c
 
 > El campo `apiUrl` de los archivos de entorno no controla actualmente la URL utilizada por `ProductHttpRepository`. Para un despliegue de producción, el servidor deberá resolver las rutas `/api` hacia el backend o se deberá adaptar el repositorio HTTP. El proxy de Angular CLI solo se aplica al servidor de desarrollo configurado.
 
-| Método | Ruta solicitada por el frontend | Operación |
-| --- | --- | --- |
-| GET | `/api/bp/products` | Listar productos |
-| POST | `/api/bp/products` | Crear producto |
-| PUT | `/api/bp/products/:id` | Actualizar producto |
-| DELETE | `/api/bp/products/:id` | Eliminar producto |
-| GET | `/api/bp/products/verification/:id` | Verificar existencia |
+| Método | Ruta solicitada por el frontend     | Operación            |
+|--------|-------------------------------------|----------------------|
+| GET    | `/api/bp/products`                  | Listar productos     |
+| POST   | `/api/bp/products`                  | Crear producto       |
+| PUT    | `/api/bp/products/:id`              | Actualizar producto  |
+| DELETE | `/api/bp/products/:id`              | Eliminar producto    |
+| GET    | `/api/bp/products/verification/:id` | Verificar existencia |
 
 Las operaciones CRUD envían el encabezado `authorId`; la verificación de existencia no lo envía en la implementación actual.
 
@@ -120,51 +120,51 @@ src/
 
 ### Responsabilidades por capa
 
-| Capa | Responsabilidad |
-| --- | --- |
-| Domain | Entidad `Product`, contrato `IProduct`, reglas y excepciones de dominio, sin dependencia de Angular. |
-| Application | `ProductService`, casos de uso de creación, actualización y eliminación, y contrato `IProductHttpRepository`. |
-| Infrastructure | Implementación `ProductHttpRepository`, DTO y mapper entre el formato de la API y el modelo de dominio. |
-| Presentation | Componentes, formularios, validadores y `ProductStore`, responsable del estado de interfaz. |
+| Capa           | Responsabilidad                                                                                               |
+|----------------|---------------------------------------------------------------------------------------------------------------|
+| Domain         | Entidad `Product`, contrato `IProduct`, reglas y excepciones de dominio, sin dependencia de Angular.          |
+| Application    | `ProductService`, casos de uso de creación, actualización y eliminación, y contrato `IProductHttpRepository`. |
+| Infrastructure | Implementación `ProductHttpRepository`, DTO y mapper entre el formato de la API y el modelo de dominio.       |
+| Presentation   | Componentes, formularios, validadores y `ProductStore`, responsable del estado de interfaz.                   |
 
 ### Flujo de dependencias
 
 ```mermaid
 flowchart TD
-    UI[Componentes y páginas] --> Store[ProductStore]
-    Store --> Service[ProductService]
-    Service -->|Crear, actualizar, eliminar| UC[Casos de uso]
-    Service -->|Consultar| Port[IProductHttpRepository]
-    UC --> Port
-    Repo[ProductHttpRepository] -. implementa .-> Port
-    Repo --> Mapper[ProductMapper]
-    Mapper --> Domain[Modelo de dominio]
-    Repo --> HTTP[HttpClient / API]
+  UI[Componentes y páginas] --> Store[ProductStore]
+  Store --> Service[ProductService]
+  Service -->|Crear, actualizar, eliminar| UC[Casos de uso]
+  Service -->|Consultar| Port[IProductHttpRepository]
+  UC --> Port
+  Repo[ProductHttpRepository] -. implementa .-> Port
+  Repo --> Mapper[ProductMapper]
+  Mapper --> Domain[Modelo de dominio]
+  Repo --> HTTP[HttpClient / API]
 ```
 
 `ProductService` actúa como punto de entrada de la capa de aplicación. Las operaciones con reglas de orquestación se delegan a casos de uso específicos; la consulta simple se delega directamente al contrato del repositorio. La implementación HTTP se vincula a ese contrato mediante los providers definidos en `products.providers.ts`, evitando que los casos de uso dependan de la implementación concreta.
 
 ## Reglas de negocio
 
-| Campo | Validación |
-| --- | --- |
-| ID | Entre 3 y 10 caracteres; debe ser único al registrar. |
-| Nombre | Entre 5 y 100 caracteres. |
-| Descripción | Entre 10 y 200 caracteres. |
-| Logo | Obligatorio. |
-| Fecha de liberación | Fecha válida, igual o posterior al día actual. |
-| Fecha de revisión | Exactamente un año después de la fecha de liberación. |
+| Campo               | Validación                                            |
+|---------------------|-------------------------------------------------------|
+| ID                  | Entre 3 y 10 caracteres; debe ser único al registrar. |
+| Nombre              | Entre 5 y 100 caracteres.                             |
+| Descripción         | Entre 10 y 200 caracteres.                            |
+| Logo                | Obligatorio.                                          |
+| Fecha de liberación | Fecha válida, igual o posterior al día actual.        |
+| Fecha de revisión   | Exactamente un año después de la fecha de liberación. |
 
 Las restricciones de longitud se aplican sobre valores sin espacios en los extremos. El ID no es editable en el formulario de actualización. Los casos de uso verifican la existencia del producto antes de actualizarlo o eliminarlo.
 
 ## Navegación
 
-| Ruta | Descripción |
-| --- | --- |
-| `/` | Redirección al listado |
-| `/productsList` | Listado, búsqueda, paginación y eliminación |
-| `/products/register` | Formulario de registro |
-| `/products/edit/:id` | Formulario de edición |
+| Ruta                 | Descripción                                 |
+|----------------------|---------------------------------------------|
+| `/`                  | Redirección al listado                      |
+| `/productsList`      | Listado, búsqueda, paginación y eliminación |
+| `/products/register` | Formulario de registro                      |
+| `/products/edit/:id` | Formulario de edición                       |
 
 La edición utiliza el producto disponible en el store; si no está disponible, redirige al listado.
 
@@ -192,12 +192,12 @@ npm run test:coverage
 
 La configuración en `angular.json` exige un mínimo global del **70 %** en cada una de las siguientes métricas:
 
-| Métrica | Mínimo |
-| --- | ---: |
-| Statements | 70 % |
-| Branches | 70 % |
-| Functions | 70 % |
-| Lines | 70 % |
+| Métrica    | Mínimo |
+|------------|-------:|
+| Statements |   70 % |
+| Branches   |   70 % |
+| Functions  |   70 % |
+| Lines      |   70 % |
 
 La cobertura incluye los archivos TypeScript de `src/app/`, excluyendo archivos de pruebas y declaraciones de tipos. Se generan reportes de texto, HTML, LCOV y JSON Summary en `coverage/`. Consultar el reporte HTML para conocer las líneas y ramas pendientes.
 
@@ -205,13 +205,13 @@ La validación de cobertura se ejecuta localmente con `npm run test:coverage`. E
 
 ## Calidad de código y compilación
 
-| Comando | Descripción |
-| --- | --- |
-| `npm run lint` | Analizar código TypeScript y plantillas HTML con ESLint |
-| `npm run format:check` | Comprobar el formato con Prettier |
-| `npm run format` | Aplicar el formato de Prettier |
-| `npm run build` | Generar la compilación de producción en `dist/` |
-| `npm run watch` | Compilar en modo desarrollo y observar cambios |
+| Comando                | Descripción                                             |
+|------------------------|---------------------------------------------------------|
+| `npm run lint`         | Analizar código TypeScript y plantillas HTML con ESLint |
+| `npm run format:check` | Comprobar el formato con Prettier                       |
+| `npm run format`       | Aplicar el formato de Prettier                          |
+| `npm run build`        | Generar la compilación de producción en `dist/`         |
+| `npm run watch`        | Compilar en modo desarrollo y observar cambios          |
 
 Antes de entregar cambios, se recomienda ejecutar:
 
